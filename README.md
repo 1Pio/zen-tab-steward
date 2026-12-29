@@ -12,7 +12,7 @@ The implementation is deliberately conservative. It can discover the local Zen P
 
 ## Install
 
-Current runtime contract: macOS, Node.js 22.12.0 or newer, and a local Zen Browser Profile. Node 22 and 24 are exercised in the release CI matrix. For a source checkout:
+Current runtime contract: macOS 26 or newer, Node.js 22.12.0 or newer, and a local Zen Browser Profile. Node 22 and 24 are exercised in the release CI matrix. For a source checkout:
 
 ```bash
 npm ci
