@@ -84,7 +84,8 @@ test("Receipt publication and recovery remain live beyond the former 4096-node l
   ].join("\n");
   const boundedScan = spawnSync("node", [
     "--max-old-space-size=32", "--input-type=module", "--eval", memoryProbe
-  ], { cwd: process.cwd(), env, encoding: "utf8", timeout: 30_000 });
+  // The heap is the limit under test. Node 24 collects garbage thousands of times in it, which takes a CI machine over 30 s.
+  ], { cwd: process.cwd(), env, encoding: "utf8", timeout: 120_000 });
   assert.equal(boundedScan.status, 0, `${boundedScan.stdout}\n${boundedScan.stderr}`);
   assert.deepEqual(JSON.parse(boundedScan.stdout), { count: 4097, retained: 8 });
 
