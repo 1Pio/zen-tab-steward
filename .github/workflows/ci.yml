@@ -14,7 +14,8 @@ concurrency:
 
 jobs:
   test:
-    runs-on: macos-15
+    # macOS 15 rejects the flags of the atomic file swap (src/atomic-fs.ts).
+    runs-on: macos-26
     timeout-minutes: 20
     strategy:
       fail-fast: false
